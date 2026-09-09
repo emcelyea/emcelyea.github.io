@@ -1,0 +1,350 @@
+<html>
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,200;0,300;0,600;1,200;1,300;1,600&display=swap"
+        rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        p,
+        a,
+        li,
+        button {
+            font-family: "Nunito Sans", sans-serif;
+            font-weight: 400;
+        }
+
+        li {
+            font-size: 17px;
+        }
+
+        li a {
+            font-size: 17px;
+        }
+
+        a {}
+
+        a:active {}
+
+        a:hover {}
+
+        a {
+            font-size: 18px;
+        }
+
+        .wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            padding-bottom: 64px;
+        }
+
+        .header {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin: 0;
+        }
+
+        .header h3 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .header a {
+            font-size: 20px;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item {
+            margin-top: 32px;
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .feature .date {
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        .feature-header {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        ul {
+            padding-left: 17px;
+            margin-top: 4px;
+        }
+
+        .feature p {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .feature {
+            width: 94%;
+            margin: 24px 3% 0;
+        }
+
+        .sub-item {
+            margin-left: 16px;
+            margin-bottom: 32px;
+        }
+
+        .sub-item-title {
+            text-decoration: underline;
+        }
+
+        .item h3 {
+            margin: 0;
+            margin-bottom: 4px;
+            margin-right: 16px;
+            font-size: 22px;
+        }
+
+        .item .small-text {
+            font-size: 17px;
+        }
+
+        .item .small-text a {
+            font-size: 17px;
+        }
+
+        .item h3 a {
+            font-size: 22px;
+        }
+
+        form {
+            margin: -1px;
+        }
+
+        form button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            text-decoration: underline;
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="header">
+            <h1>Eric McElyea</h1>
+            <h3>Software Developer</h3>
+            <p style="font-size: 20px; margin: 6px">ericmcelyea@gmail.com</p>
+            <div style="display: flex">
+                <a href="https://github.com/emcelyea" style="margin-right: 16px">Github</a>
+                <a href="https://www.linkedin.com/in/eric-mcelyea-49b3b479" style="margin-right: 16px">LinkedIn</a>
+            </div>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <h3 class="feature-header">Experience</h3>
+
+                <div class="item" style="margin-top: 8px">
+                    <div class="feature-row">
+                        <h3><a href="https://www.physna.com/">Physna</a></h3>
+                        <p class="date">Sept 2023 - Present</p>
+                    </div>
+                    <p>
+                        <b>Fullstack Engineer</b> on the
+                        <a href="https://www.physna.com/">Physna</a> B2B and Gov application
+                    </p>
+                    <ul>
+                        <li>NodeJS, Postgres, Pulumi, GCP, AWS</li>
+                        <li>Navigated world of building DOD software, IL5 certification, and using FedRAMP high technologies.</li>
+                        <li>Helped rebuild app from the ground up in a cloud agnostic way</li>
+                        <li>Built out infrastructure provisioning system for AWS</li>
+                    </ul>
+                    <p>
+                        <b>Fullstack Engineer</b> on
+                        <a href="https://www.thangs.com">Thangs.com</a>, a site with
+                        millions of active weekly users and thousands of paying
+                        subscribers.
+                    </p>
+                    <ul>
+                        <li>React, NextJS, NodeJS, GCP</li>
+                        <li>
+                            Built out large features like commenting, collections and our
+                            marketplace.
+                        </li>
+                        <li>
+                            Built reusable components, helped improve frontend development
+                            patterns
+                        </li>
+                        <li>
+                            Dramatically improved site performance, especially around
+                            infinite scrolling, initial page load and our 3D model viewer.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <div class="feature-row">
+                        <h3><u>Solo Dev</u></h3>
+                        <p class="date">May 2022 - Sept 2023</p>
+                    </div>
+                    <p>
+                        Took a year off and did contract work and worked on a few side projects.
+                    </p>
+                    <br/>
+                    <p class="small-text">
+                        <b>Contract Fullstack Engineer</b> for
+                        <a href="https://www.linkedin.com/company/switchboardaf/">SwitchBoard Financial</a>
+                        <ul>
+                            <li>Automated bill payment app for financial advisors.</li> 
+                            <li>React, AWS (api-gateway, lambdas), Serverless Framework, Postgres</li>
+                        </ul>
+                    </p>
+                    <p class="small-text">
+                        <b>Personal Project</b>
+                        <a href="https://www.collectorius.com">Collectorius</a>
+                        <a href="https://github.com/emcelyea/react-site-editor">React site builder</a>
+                        <ul>
+                            <li>No code service for building and hosting website</li>
+                            <li>Built React WYSIWYG editor for generating site HTML</li>
+                            <li>AWS infra to automate: deploying sites, registering domains, setting up SSL certs and hosting static sites behind cloudfront.</li>
+                        </ul>
+                    </p>
+                </div>
+
+                <div class="item">
+                    <div class="feature-row">
+                        <h3><a href="https://www.flexport.com/">Flexport</a></h3>
+                        <p class="date">Jan 2021 - Apr 2022</p>
+                    </div>
+                    <p>
+                        <b>Frontend Infra Engineer</b> on the Frontend Infrastructure team
+                        improving 400+ engineers dev experience.
+                    </p>
+                    <ul>
+                        <li>React, GraphQL, NextJS, Ruby on Rails, Postgres</li>
+                        <li>
+                            Maintained the React component library, design system and our Graphql service.
+                        </li>
+                        <li>Enforced frontend code standards by leveraging typescript, lint rules, training meetings, onboardings and code reviews</li>
+                        <li>
+                            Migrated REST dependent code to GraphQL to support the migration from a Rails monolith to a service-oriented architecture.
+                        </li>
+                        <li>Supported and helped teams adopt NextJS from legacy setup.</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <div class="feature-row">
+                        <h3><a href="https://www.brightidea.com/">Brightidea</a></h3>
+                        <p class="date">June 2018 - Oct 2020</p>
+                    </div>
+                    <p>
+                        <b>Fullstack Engineer</b> working on a B2B SaaS application that enables
+                        big corporations to drive innovation.
+                    </p>
+                    <ul>
+                        <li>React, Jquery, Backbone, PHP, MySQL</li>
+                        <li>25 year old codebase with tons of legacy code and quirks.</li>
+                        <li>
+                            Built several key features, including a richtext commenting
+                            system with hashtags, userlinks, link previews and other
+                            advanced features.
+                        </li>
+                    </ul>
+                </div>
+                <div class="item">
+                    <div class="feature-row">
+                        <h3><a href="https://www.acutulus.co/">Acutulus</a></h3>
+                        <p class="date">June 2015 - Dec 2017</p>
+                    </div>
+
+                    <p>
+                        <b>Fullstack Engineer</b> Working for a variety of different clients doing full stack and
+                        mobile work to build out their initial applications.
+                    </p>
+                    <ul>
+                        <li>AWS, AngularJS, NodeJs, MongoDB, Ruby on Rails and Ionic</li>
+                        <li>
+                            Built MVP for several clients who went on to great success
+                        </li>
+                        <li>
+                            Notable clients built MVP for:
+                            <a href="https://www.hippo.com/">hippo</a> (went on to IPO),
+                            <a href="https://www.katalyst.com/"> Katalyst</a> (closed
+                            several funding rounds, still in business 8 years later)
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feature">
+                <h3 class="feature-header">Technical Skills</h3>
+
+                <div class="item" style="margin-top: 8px">
+                    <p><b>Specialties:</b>
+                        <ul><li>React, NodeJS, NextJS, Typescript, Browser based applications</li></ul>
+                    <p>
+                        <b>Experienced:</b>
+                        <ul>
+                        <li> <b>Cloud Providers:</b>AWS, GCP</li>
+                        <li> <b>Backends:</b>NodeJS, Rails, PHP</li>
+                        <li><b>Misc:</b> PostGres, MySQL, GraphQL, All the JS tools (yarn, webpack, jest, etc.), pulumi, terraform,
+                        terminal skills, and many more of the billion things a modern developer needs to know.</li>
+                    </ul>
+                    </p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <h3 class="feature-header">Testimonials</h3>
+
+                <div class="item" style="margin-top: 8px">
+                    <p>
+                        Eric is a hard working engineer. He adapted to the company's style
+                        and workflow quickly, while mastering new frameworks and
+                        technologies. Eric is enthusiastic about projects, he remains
+                        focused and is able to prioritize. He continues to produce
+                        optimized, reusable code while learning whatever is needed to
+                        produce the best product. As a small company we all have to fill
+                        various roles and be able to work independently, Eric excels at
+                        this. Whether it is coding new applications from the ground up,
+                        debugging and optimizing existing code, or coordinating with
+                        customer engineering teams, he succeeds at the task at hand.
+                        <br />
+                        <br />
+                        <i>Ed Parsons, CEO Acutulus Enterprises</i>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
