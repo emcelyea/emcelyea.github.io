@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How generator leads are scored</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ed);--mute:light-dark(#5b6168,#9fb2a8);--green:#00a862;--mist:light-dark(#eafaf2,#0d2419);--line:light-dark(#e3e6e8,#1c3328);--hot:light-dark(#007a47,#3fe09a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(22px,3vw,30px);margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--green);color:#fff}.top p{margin:10px 0 0;max-width:72ch}
+.figs{display:flex;flex-wrap:wrap;gap:24px 44px;margin-top:22px}
+.figs b{display:block;font:700 clamp(28px,4vw,42px)/1 "Space Grotesk",sans-serif}.figs span{font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.sc{font:700 24px/1 "Space Grotesk",sans-serif}tr.hi td.sc{color:var(--hot)}
+.t a{font-weight:600}.sub{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;background:var(--mist);margin:2px 4px 0 0}
+.new{background:var(--green);color:#fff}
+details summary{cursor:pointer;color:var(--mute);font-size:13px}
+.bar{display:grid;grid-template-columns:7.5em 1fr 3em;gap:6px;align-items:center;font-size:12px}
+.bar i{display:block;height:8px;background:var(--mist);border-radius:4px;overflow:hidden}.bar i u{display:block;height:100%;background:var(--green)}
+.days a{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.days a:hover b{text-decoration:underline}
+.md table{font-size:14px}.md td,.md th{border:1px solid var(--line)}.md code{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style></head><body><header class="band top"><div class="wrap"><h1>How leads are scored, and where they come from</h1></div></header><nav><a href="index.html">All days</a><a href="latest.html">Latest</a><a href="about.html">How leads are scored &amp; sources</a></nav><section class="band"><div class="wrap md" id="md"></div></section><script id="src" type="text/plain"># Lead scoring rubric (0–100)
+
+Code: `score()` in `leadcheck.py`. Settings (home base, budget, benchmarks, freight) are in `config.json`.
+Home base: **Dallas, TX**.
+
+**All-in** = current bid × (1 + buyer&#x27;s premium). **Value** = kW × the benchmark $/kW for its condition and size band (× 1.4 if trailer-mounted).
+**Landed** = all-in + estimated freight: $3.50/road-mile (straight-line × 1.2), $800 minimum, × 1.6 at 1 MW+, plus $2,000 rigging when the buyer must load or a crane is needed.
+
+| # | Factor | Max | Points |
+|---|---|---|---|
+| 1 | **Price vs benchmark** (landed ÷ value) | 30 | ≤0.25 → 30 · ≤0.5 → 24 · ≤0.75 → 16 · ≤1.0 → 8 · ≤1.25 → 3 · above → 0. **Caps:** no real bid yet (&lt; 3% of value) → 12, &quot;price unproven&quot;. More than 3 days left → at most 20, since early bids climb. Size unknown → 5. |
+| 2 | **Condition evidence** | 15 | Load-bank tested 15 · ran when removed / operational 11 · unknown 5 · not running, for parts or missing parts 1 |
+| 3 | **Hours** | 8 | &lt;1,000 → 8 · &lt;3,000 → 6 · &lt;8,000 → 4 · &lt;20,000 → 2 · above → 0 · unknown → 4 |
+| 4 | **Badly listed** (this is where the margin is) | 12 | Size only from kVA, a model code or an engine code +5 · no size at all +3 · title of 3 words or fewer +3 · found by keyword outside the generator category +4 · misspelled title +2 |
+| 5 | **Logistics** | 12 | Distance from Dallas: &lt;250 mi 8 · &lt;500 6 · &lt;1,000 4 · &lt;1,500 2 · further 0 · unknown 4. Removal: seller loads or forklift on site 4 · no info 2 · buyer must load 1 · crane, approved rigger or disconnect/extract 0 · removal window of 5 days or less when more than 500 mi away −1 |
+| 6 | **Timing and reserve** | 8 | Reserve met or no reserve 4 · make offer or fixed price 2 · reserve not met 0. Time left: &lt;24 h 3 · 1–5 days 4 · 5–14 days 2 · more than 14 days or unknown 1 |
+| 7 | **Seller type** | 6 | Government / utility / school 6 · liquidator or receiver 5 · auction-house consignment 3 · dealer 1 |
+| 8 | **Exit options** | 6 | Year 2011+ 5 · 2006–10 4 · 1995–2005 3 · older 2 · unknown 3. Major engine brand (Cat, Cummins/Onan, MTU/Detroit, Kohler, Perkins, Volvo, Deere, Mitsubishi) +1 for part-out and export demand. Natural gas / LP −1 (thinner export market). Older units without an emissions rating mostly go to part-out or export, so they score lower here. |
+| 9 | **Competition** | 7 | Bids 0–2 → 7 · 3–6 → 5 · 7–15 → 3 · 16+ → 1 · unknown 5. More than 20 watchers −2. |
+
+**Adjustments after the sum**
+- Size unknown: × 0.75. Size guessed from the engine model: × 0.9.
+- Landed cost above the per-lot budget: −15.
+- Outside the US: −10.
+- Title says &quot;engine&quot; without &quot;generator&quot;: −10 (may be a bare engine).
+
+**Benchmarks** ($/kW, price including premium; Purple Wave sold medians, buy-side)
+
+| Condition | 300–399 kW | 400–699 kW | 700+ kW* |
+|---|---|---|---|
+| Running / tested | 31 | 32 | 30 |
+| Unknown | 14 | 13 | 15 |
+| Not running | 10 | 9 | 8 |
+
+*Purple Wave had only 6 sales at 700+ kW (median $13/kW running). MW-class sets resell much higher, so 700+ is an assumption. Refine it with dealer asks (Machinery Trader) or more sold data.
+
+**Filters before scoring:** keep only gensets of 300 kW+ (stated, from kVA × 0.8, from a model code, or from an engine code). Leads with no stated size are kept only when they look like a large standby set (diesel / standby / industrial / enclosure or a major brand) and carry no small number in the title. Dropped: portables, welders, light towers, transfer switches, DC generators, stators and turbines, bare trailers, parts lots.
+
+**How to read a score:** 60+ check today · 45–59 worth a detail read or a call to the seller · under 45 watch only. A score is a triage aid. Inspect the unit and confirm condition before bidding.
+
+
+# Source map: used generators, 300 kW+
+
+Checked live on 2026-12-11. &quot;Daily&quot; means the checker visits it every run.
+
+| Source | Access | 300 kW+ query / URL | Change rate | Blocks / notes | In daily run |
+|---|---|---|---|---|---|
+| **Purple Wave** | Public JSON feed, plain HTTP (no browser) | `https://www.purplewave.com/v1/search/search?showHalted=false&amp;dateType=upcoming&amp;perPage=100&amp;sortBy=current_bid-desc` plus `&amp;filters=industry_category_id%3A203%3Bfamily_category_id%3A204%3Bcategory_id%3A206` (generator sets) **and** `&amp;searchTerm=generator` / `genset` / `kw` (catches generators filed in other categories). No kW filter: keep 300 kW+ locally from `kW: N` / `kVA: N` in `new_description`. | Weekly auctions, items added daily. ~47 generator sets upcoming, 240 items across the keyword searches. | None. No reserve, 10% premium. Has lat/lon, `operational_status`, `forklift`, `unique_bidders`. Only one 300 kW+ unit upcoming on Dec 11. | Yes (script) |
+| **GovDeals** | Browser page (JS-rendered); read with page text / extractor | Keyword search across all categories: `https://www.govdeals.com/en/search/filters?kWord=generator&amp;pn=1&amp;ps=120` (pages 1–2, 239 results) + category `https://www.govdeals.com/en/generators-components` (87). No kW filter. | New lots daily, mostly 1–3 week auctions. | None seen. Reserves are common and undisclosed. Premium 6–18% (detail page). Wire for $5k+ in 5 business days; removal often 10 business days. | Yes (browser) |
+| **AllSurplus** | Browser page; same Liquidity Services platform and lot numbers as GovDeals | `https://www.allsurplus.com/en/search?kWord=generator&amp;ps=120` | Daily | Adds commercial and international sellers (data-centre and industrial liquidations, some overseas). Lots shared with GovDeals are deduped by lot number. | Yes (browser) |
+| **Equipmentfacts** (Sandhills; includes AuctionTime lots) | Browser page | `https://www.equipmentfacts.com/listings/upcoming-auctions/generators-power-systems/153001?page=1..9` (28 per page, 225 listings). The `&amp;Capacity=300*` filter exists but only matched 2 of 225, because most listings leave the rating blank, so don&#x27;t rely on it. | Weekly auction cycles; cards appear 1–3 weeks before sale. | Cards have to be scrolled into view to load their links. Current bid is often $0 until the sale goes live. Some cards link out to auctiontime.com. | Yes (browser) |
+| **BidSpotter** | Browser page | `https://www.bidspotter.com/en-us/search-results?searchTerm=generator%20kw`, `...generator%20set`, `...diesel%20generator` | Catalogs post 1–4 weeks ahead | Liquidator catalogs (Heritage Global / Capital Recovery Group: five 2 MW Cat 3516B units in Longmont CO open Jan 21, 2027). Premium is often 18%+ and sales tax applies. | Yes (browser) |
+| **HiBid** | Browser page | `https://hibid.com/lots?q=kw%20diesel%20generator&amp;status=OPEN`, `...q=standby%20generator` | Daily | A bare &quot;generator&quot; search returns 10,000 lots, mostly portables, so use the narrow queries. Some prices are in CAD. | Yes (browser) |
+| **Machinery Trader** (dealer asks) | Browser page, slow navigation only | `https://www.machinerytrader.com/listings/search?Category=153001&amp;ListingType=For%20Retail&amp;Capacity=300%2A` → 1,322 listings | Slow (dealer inventory) | Cloudflare returns 403 to plain HTTP and challenges rapid in-page fetches. Navigate normally a few pages at a time. Auction results need a login. Used for **sell-side** price references, not as a lead source. | Weekly (optional) |
+| Municibid | Browser page | `https://municibid.com/browse?SearchTerm=generator` ignored the keyword (it showed all 650 listings). Needs the category filter (&quot;Energy Equipment&quot;, 13 listings). | Daily | Mostly PA / MA / NJ municipalities | Not yet: needs its URL worked out |
+| Public Surplus | Browser page (form search) | `https://www.publicsurplus.com/sms/browse/search?posting=y&amp;keyWord=generator` returned the search form, not results | Daily | Results load from the form | Not yet |
+| IronPlanet / GovPlanet | Browser page | The keyword search `kw=` was ignored (it returned all 98,917 items); `/for-sale/Generators` gave a 404 | Weekly | Needs the right category path | Not yet |
+| Proxibid | Browser page | `/for-sale/generator` gave HTTP 500 (a client-side error page) | n/a | Broken on Dec 11; retry later | No |
+| eBay sold | Needs the user&#x27;s sign-in | n/a | n/a | Redirected to sign-in | No |
+| Facebook Marketplace, Craigslist | Needs the user&#x27;s login (Claude in Chrome) / regional pages | n/a | n/a | Manual only | No |
+| Ritchie Bros, GSA Auctions, Machinio, Surplus Record, state surplus sites | Not tried this pass | | | | Backlog |
+
+**Pace:** one page at a time with a 2–3 s wait. That&#x27;s about 25 page loads plus up to 15 detail pages per run. No logins, CAPTCHAs or bot checks are worked around.
+
+**Lead sources before a sale is listed** (manual or weekly, not crawled): WARN notices for plant closures; council and utility minutes (&quot;declare surplus&quot;, &quot;replace generator&quot;); bid portals (BidNet, DemandStar, Bonfire) for &quot;generator replacement&quot; contracts, where the winning contractor disposes of the old unit; FEMA mitigation grants; liquidators (Hilco, Tiger, Gordon Brothers, Heritage Global); rental fleet sell-offs.
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
