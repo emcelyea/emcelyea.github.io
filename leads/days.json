@@ -2,9 +2,11 @@
  {
   "date": "2026-12-11",
   "live": 128,
-  "new": 128,
+  "new": 65,
   "top_score": 64,
   "top_title": "2010 300 KW Generator",
-  "hot": 2
+  "hot": 2,
+  "shortlist": 10,
+  "prospects": 10
  }
 ]
