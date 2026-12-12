@@ -94,4 +94,42 @@ Checked live on 2026-12-11. &quot;Daily&quot; means the checker visits it every 
 **Pace:** one page at a time with a 2–3 s wait. That&#x27;s about 25 page loads plus up to 15 detail pages per run. No logins, CAPTCHAs or bot checks are worked around.
 
 **Lead sources before a sale is listed** (manual or weekly, not crawled): WARN notices for plant closures; council and utility minutes (&quot;declare surplus&quot;, &quot;replace generator&quot;); bid portals (BidNet, DemandStar, Bonfire) for &quot;generator replacement&quot; contracts, where the winning contractor disposes of the old unit; FEMA mitigation grants; liquidators (Hilco, Tiger, Gordon Brothers, Heritage Global); rental fleet sell-offs.
+
+## New sources scanned 2026-12-11 (built-in browser and plain HTTP; nothing needed a login or hit a CAPTCHA)
+
+### Listed lots: added to the run on 2026-12-11 (`js/cards.js`)
+| Source | Access | Query that works | What it had on Dec 11 |
+|---|---|---|---|
+| Ritchie Bros (rbauction.com) | Browser | `https://www.rbauction.com/search?freeText=generator%20kw` | About 1k results. Big gensets with real bids: Cat 3512 1500 kW (Albuquerque, $20.5k, 12.5k h), Cummins CC534E 600 kW (Lebanon TN, $5), Cat 520 kW (Phoenix), Cat 3412 420 kW (Morris IL), Multiquip 400/300 kVA (Phoenix), Cat SR-4B (Albuquerque, $10.5k). Cards include kW/kVA, hours, bids and close time. **Top new source.** |
+| IronPlanet | Browser | `https://www.ironplanet.com/jsp/s/search.ips?q=generator%20kw` (the old `/search-results` path gives 404) | 925 for sale, 1,617 sold. Card titles are cut short, so a detail read is needed for size. Mostly small units; filter hard. |
+| GovPlanet | Browser | `https://www.govplanet.com/jsp/s/search.ips?ct=35&amp;q=generator` | 135 for sale, 1,548 sold. Military MEP sets, Cat 3456 460 kW (PA, $1.5k). Mostly under 300 kW. |
+| Public Surplus (not in the run: only 5 lots nationwide, all small) | Browser | `https://www.publicsurplus.com/sms/browse/search?posting=y&amp;scope=&amp;keyWord=generator&amp;Submit4=` | Works with this exact URL (the form posts here). Few lots, mostly small. |
+| GSA Auctions | Browser (API needs a free key) | `https://www.gsaauctions.gov/auctions/search?status=active&amp;advanced=false&amp;searchText=generator` | 8 active lots, all small. Low yield; weekly check is enough. |
+| Craigslist | Browser, light use only | `https://dallas.craigslist.org/search/hva?query=generator%20kw` (includes nearby areas) | Dealer and private posts in TX/OK: a new Cummins GTA50E 750 kW (Houston) and a 200 kW Kohler military set at $1.5k. One search per run. |
+
+### Value references, not buying sources
+| Source | Access | Note |
+|---|---|---|
+| Surplus Record | Browser, `https://surplusrecord.com/search/?q=generator%20500%20kw` | 2,373 diesel generators. Dealer asking prices. |
+| Machinio | Browser | 26,875 &quot;Generator Sets&quot;, but keyword search is noisy (medical/lab). Use the Generator Sets category. |
+| Heritage Global | Browser, `https://www.hgpauction.com/auction-category/energy-power/` and `/data-center-it/` | Lists whole events, not lots. Read weekly for plant and data-centre closures. |
+
+### Leads before a sale is listed (USAspending via `leadcheck.py prelisting` and BidNet via `js/bidnet.js` are in the run; the rest are manual)
+| Source | Access | Note |
+|---|---|---|
+| USAspending.gov | JSON API, no key: `POST https://api.usaspending.gov/api/v2/search/spending_by_award/` with keywords `generator replacement` | 20+ awards a year over $1M. Texas example: diesel generator replacement at the Port Isabel detention centre (DHS, $2.8M, July 2026). The old unit goes to the contractor or to surplus. |
+| BidNet Direct | Browser, `https://www.bidnetdirect.com/public/solicitations/open?keywords=generator%20replacement` | 15 open bids (NY, CT, IL, OK, UT, RI...). Listings are public; documents need a free account. |
+| OpenFEMA | JSON API, no key: `https://www.fema.gov/api/open/v1/HmaSubapplicationsProjectSiteInventories?$filter=contains(primaryActivity,&#x27;enerator&#x27;)` | Funded generator projects by city. Mostly new installs at small sites; low value. |
+| Dallas building permits | Socrata API, no key: `https://www.dallasopendata.com/resource/e7gq-4sah.json` filtered on `work_description like &#x27;%GENERATOR%&#x27;` | Updated daily, but mostly home standby units. Needs a kW ≥ 300 or commercial filter. |
+| Texas WARN notices | XLSX download, no key: `https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2026-twc.xlsx` | Plant closures and layoffs in Texas. Read monthly. |
+| Google News RSS | RSS, no key | Works, but the test queries returned almost nothing in 30 days. Low value. |
+
+### Didn&#x27;t work
+- **Legistar API** (council agendas): &quot;Access Denied&quot; for every city tried. It blocks scripted calls; don&#x27;t push it. Try each city&#x27;s agenda web page in the browser instead.
+- **Proxibid:** search returns 0 items in the browser.
+- **AuctionZip:** the search URL guessed gives 404; needs URL work.
+- **Hilco:** the industrial site&#x27;s certificate doesn&#x27;t match its name, and hilcoglobal.com has no lot search.
+- **United Rentals, Sunbelt:** no public used-equipment listing page found.
+- **CatUsed:** the guessed domain doesn&#x27;t resolve; needs the right URL.
+- **Municibid:** still ignores the keyword (from the earlier map).
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
