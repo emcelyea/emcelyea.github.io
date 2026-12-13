@@ -34,7 +34,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:13px}
 Code: `score()` in `leadcheck.py`. Settings (home base, budget, benchmarks, freight) are in `config.json`.
 Home base: **Dallas, TX**.
 
-**All-in** = current bid × (1 + buyer&#x27;s premium). **Value** = kW × the benchmark $/kW for its condition and size band (× 1.4 if trailer-mounted).
+**All-in** = current bid × (1 + buyer&#x27;s premium). **Value** = the larger of two estimates: the **auction floor** (kW × the benchmark $/kW for its condition and size band, × 1.4 if trailer-mounted) and the **resale value** (kW × dealer asking $/kW for its age × 0.6, adjusted for hours, condition and fuel; see below). Lots with no known age use the auction floor only.
 **Landed** = all-in + estimated freight: $3.50/road-mile (straight-line × 1.2), $800 minimum, × 1.6 at 1 MW+, plus $2,000 rigging when the buyer must load or a crane is needed.
 
 | # | Factor | Max | Points |
@@ -64,6 +64,14 @@ Home base: **Dallas, TX**.
 | Not running | 10 | 9 | 8 |
 
 *Purple Wave had only 6 sales at 700+ kW (median $13/kW running). MW-class sets resell much higher, so 700+ is an assumption. Refine it with dealer asks (Machinery Trader) or more sold data.
+
+**Resale value by age** (since 2026-12-13; `value_model` in `config.json`). Dealer asking $/kW from Machinery Trader retail listings, 300 kW+, Dec 2026 (e.g. 2022 Cat XQ425 ~$650/kW, 2021–23 C18 ~$390, 2010–15 C15 ~$220, 2007 3512C ~$245, 1984–2002 sets $55–85):
+
+| Age (years) | 0–3 | 4–7 | 8–12 | 13–20 | 21–30 | 31+ |
+|---|---|---|---|---|---|---|
+| Dealer ask $/kW | 450 | 320 | 230 | 160 | 90 | 60 |
+
+× 0.6 for what a tested set realistically resells for against a dealer ask. Hours: ≤1,000 × 1.1 · ≤5,000 × 1.0 · ≤10,000 × 0.8 · more × 0.65. Condition: running × 1.0 · unknown × 0.6 (unused/new × 0.9) · not running × 0.3. Gas × 0.8. Age comes from the model year, else the emissions tier (Tier 4 final ≈ 8 y, Tier 4 ≈ 10, Tier 3 ≈ 16, Tier 2 ≈ 18), else &quot;unused/new&quot; wording (0). It is based on asking prices, not sales, from one page of listings: refine it with more dealer asks or the user&#x27;s own resale results.
 
 **Filters before scoring:** keep only gensets of 300 kW+ (stated, from kVA × 0.8, from a model code, or from an engine code). Leads with no stated size are kept only when they look like a large standby set (diesel / standby / industrial / enclosure or a major brand) and carry no small number in the title. Dropped: portables, welders, light towers, transfer switches, DC generators, stators and turbines, bare trailers, parts lots.
 
