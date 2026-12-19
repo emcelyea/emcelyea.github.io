@@ -145,4 +145,11 @@ City building permits (open data, private jobs, added 2026-12-15): Austin, New O
 - **United Rentals, Sunbelt:** no public used-equipment listing page found.
 - **CatUsed:** the guessed domain doesn&#x27;t resolve; needs the right URL.
 - **Municibid:** still ignores the keyword (from the earlier map).
+
+## New source tests, 2026-12-19 (only EIA-860M and, for make/model hints, LMOP are in use)
+- **EIA-860M (best; IN USE since 2026-12-19, `engines` command, engines.py, DAILY.md step 1b; browser download only, scripts get 403):** monthly xlsx at eia.gov/electricity/data/eia860m/ (newest that opened: October 2026; Nov/Dec links redirected). Prime mover `IC`, sheets Operating + Retired. Lower 48, 300 kW+: 279 units at 110 sites retired since Jan 2025, out of service, or retiring by 2028; 166 units at 65 sites built 1990+. Names owner, size, year; no make or contact. Proof it finds sellers: Martha&#x27;s Vineyard units (retired Sep 2025) reported sold by Jan 2026; Sidney NE asked council to bid its engines out Feb 2026.
+- **EPA LMOP landfill list:** gives make/model for landfill engines. Last file is Sept 2024, so use it only to add make/model to EIA sites.
+- **Repeat contractors in permit feeds:** weak. 38 companies, 12 with 2+ jobs; most are small units.
+- **Virginia DEQ data center air permits:** 195 permits, 37 from 2015 or earlier. Scripted PDF fetch refused (403), opens normally in the browser; long scans. An owner list, not sellers.
+- **Texas TCEQ air permit search:** service down (503) twice on 2026-12-19. Untested.
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
