@@ -152,4 +152,20 @@ City building permits (open data, private jobs, added 2026-12-15): Austin, New O
 - **Repeat contractors in permit feeds:** weak. 38 companies, 12 with 2+ jobs; most are small units.
 - **Virginia DEQ data center air permits:** 195 permits, 37 from 2015 or earlier. Scripted PDF fetch refused (403), opens normally in the browser; long scans. An owner list, not sellers.
 - **Texas TCEQ air permit search:** service down (503) twice on 2026-12-19. Untested.
+
+## New sources, 2026-12-20
+
+### Added to the run
+| Source | Access | What it gives |
+|---|---|---|
+| SAM.gov contract opportunities | Public daily CSV file, no key | Open, planned and just-closed federal bids to replace generators, often with the old unit&#x27;s size |
+| Texas project registry (TDLR TABS) | Browser, public search | Registered construction projects with owner, cost and dates, private and public. Only the first 100 matches per search term are read |
+| Washington State public works (L&amp;I) | Open data, no key | State and local contracts with the contractor named |
+| SUNY construction contracts (New York) | Open data, no key | Campus generator contracts, how much is paid so far, end date |
+| New York City Record and School Construction Authority | Open data, no key | City generator awards and school replacements still in design |
+| Illinois planned solicitations | Open data, no key | Bids planned by state agencies; no generator jobs on Dec 20 |
+| Public building permits | Same permit feeds as before | Government jobs in those feeds are now kept instead of dropped |
+
+### Tested, not used
+California hospital construction data (no project list), Los Angeles bids, Montgomery County solicitations, Delaware bids, MTA, Connecticut, Howard County, Marin County, New York State air permits and Fulton County capital projects: nothing usable for generators. New York City&#x27;s capital projects database lists some generator work and could be added later.
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
