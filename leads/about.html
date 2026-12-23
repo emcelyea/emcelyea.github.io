@@ -169,7 +169,7 @@ City building permits (open data, private jobs, added 2026-12-15): Austin, New O
 ### Tested, not used
 California hospital construction data (no project list), Los Angeles bids, Montgomery County solicitations, Delaware bids, MTA, Connecticut, Howard County, Marin County, New York State air permits and Fulton County capital projects: nothing usable for generators. New York City&#x27;s capital projects database lists some generator work and could be added later.
 
-## New sources, 2026-12-23 (Mark: &quot;cover the entire USA ... all the large population centers&quot;)
+## New sources, 2026-12-23 (goal: cover the whole USA, biggest population centers first)
 
 ### Added to the permit search (permits.py)
 | Source | Access | Notes |
@@ -181,10 +181,10 @@ California hospital construction data (no project list), Los Angeles bids, Montg
 | Chicago environmental permits | Socrata ir7v-8mc8 | Where Chicago generator swaps are filed |
 | Arlington County VA permits | OData API (datahub-v2.arlingtonva.us), no key | Only Northern Virginia county with open permits. `permitHolderName` is often a person: never read it |
 
-Search words also gained &quot;backup power&quot; and &quot;emergency power&quot; (Mark, 2026-12-22), in permits, USAspending, BidNet (bidnetdirect-6, -7) and the Texas registry.
+Search words also gained &quot;backup power&quot; and &quot;emergency power&quot; (requested 2026-12-22), in permits, USAspending, BidNet (bidnetdirect-6, -7) and the Texas registry.
 
 ### Reference, not in the daily run
-- Virginia DEQ issued air permits for data centers: https://www.deq.virginia.gov/permits/air/issued-air-permits-for-data-centers (blocks scripts; open in the browser). 198 permits on Dec 14 2026, saved as va_deq_datacenters.json. Each PDF lists the generator sets. Old permits (2014 or before) mark sites with aging generators; sent to Mark on Dec 23.
+- Virginia DEQ issued air permits for data centers: https://www.deq.virginia.gov/permits/air/issued-air-permits-for-data-centers (blocks scripts; open in the browser). 198 permits on Dec 14 2026, saved as va_deq_datacenters.json. Each PDF lists the generator sets. Old permits (2014 or before) mark sites with aging generators; sent with the Dec 23 leads.
 - Loudoun data center inventory: https://logis.loudoun.gov/gis/rest/services/COL/DataCenters/MapServer (layers 0-3). Year-built field is unusable (1000).
 
 ### Tested, not used
