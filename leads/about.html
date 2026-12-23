@@ -168,4 +168,26 @@ City building permits (open data, private jobs, added 2026-12-15): Austin, New O
 
 ### Tested, not used
 California hospital construction data (no project list), Los Angeles bids, Montgomery County solicitations, Delaware bids, MTA, Connecticut, Howard County, Marin County, New York State air permits and Fulton County capital projects: nothing usable for generators. New York City&#x27;s capital projects database lists some generator work and could be added later.
+
+## New sources, 2026-12-23 (Mark: &quot;cover the entire USA ... all the large population centers&quot;)
+
+### Added to the permit search (permits.py)
+| Source | Access | Notes |
+|---|---|---|
+| Nashville building permits | ArcGIS, no key | `Purpose` text; 11 generator filings, none a removal on Dec 23 |
+| Kansas City building permits | ArcGIS, no key | 180 generator filings in all; few still open |
+| Charlotte / Mecklenburg building permits | ArcGIS, no key | permitdesc; owner name field is checked for company words only |
+| San Diego County permits | Socrata, no key | Mostly homes and cell sites, filtered out |
+| Chicago environmental permits | Socrata ir7v-8mc8 | Where Chicago generator swaps are filed |
+| Arlington County VA permits | OData API (datahub-v2.arlingtonva.us), no key | Only Northern Virginia county with open permits. `permitHolderName` is often a person: never read it |
+
+Search words also gained &quot;backup power&quot; and &quot;emergency power&quot; (Mark, 2026-12-22), in permits, USAspending, BidNet (bidnetdirect-6, -7) and the Texas registry.
+
+### Reference, not in the daily run
+- Virginia DEQ issued air permits for data centers: https://www.deq.virginia.gov/permits/air/issued-air-permits-for-data-centers (blocks scripts; open in the browser). 198 permits on Dec 14 2026, saved as va_deq_datacenters.json. Each PDF lists the generator sets. Old permits (2014 or before) mark sites with aging generators; sent to Mark on Dec 23.
+- Loudoun data center inventory: https://logis.loudoun.gov/gis/rest/services/COL/DataCenters/MapServer (layers 0-3). Year-built field is unusable (1000).
+
+### Tested, not used
+Baltimore BPDS (data stops ~2010), Cincinnati (no generator filings), Orlando (403 to scripts), Prince George&#x27;s County (no descriptions), NJ statewide (no descriptions), Norfolk (no descriptions), Cook County (homes only), NYC air permits CATS (no removals), Louisville (no description field), Raleigh (covered by Wake).
+No open permit data found for Houston, Phoenix, San Antonio, Atlanta, Denver, Las Vegas, Columbus, Indianapolis, Portland, Tampa, Jacksonville, St Louis, Pittsburgh, Loudoun, Fairfax, Prince William.
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
