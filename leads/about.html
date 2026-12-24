@@ -190,4 +190,25 @@ Search words also gained &quot;backup power&quot; and &quot;emergency power&quot
 ### Tested, not used
 Baltimore BPDS (data stops ~2010), Cincinnati (no generator filings), Orlando (403 to scripts), Prince George&#x27;s County (no descriptions), NJ statewide (no descriptions), Norfolk (no descriptions), Cook County (homes only), NYC air permits CATS (no removals), Louisville (no description field), Raleigh (covered by Wake).
 No open permit data found for Houston, Phoenix, San Antonio, Atlanta, Denver, Las Vegas, Columbus, Indianapolis, Portland, Tampa, Jacksonville, St Louis, Pittsburgh, Loudoun, Fairfax, Prince William.
+
+## New sources, 2026-12-24
+
+### Added to the run
+| Source | Access | Notes |
+|---|---|---|
+| Baltimore city building permits | ArcGIS, no key | Current feed (the older BPDS one stops ~2010). Best new city: 1.25 MW demolition and a hospital-area replacement on day one |
+| Baltimore County permits | ArcGIS, no key | Commercial only, recent dates only: wide text searches time out |
+| Anaheim permits | ArcGIS, no key | Convention center and resort generator removals |
+| Cambridge MA permits | Socrata qu2z-8suj | Names the contractor |
+| Tacoma, Boulder, Sacramento (issued and applied), Maricopa County, Alachua County, Nashua | ArcGIS, no key | Few big jobs each, cheap to read |
+| Illinois Capital Development Board active projects | Socrata bqr2-279y, payroll reports d8zg-6bbf | State generator jobs under contract; payroll reports name the contractor and show when crews are on site |
+| Public Surplus | Built-in browser | Works with the full search address (publicsurplus-2). City, county and school surplus |
+
+Different sites are now read at the same time, still one request at a time per site. Jobs that state the old unit&#x27;s size are judged on that size, not the new unit&#x27;s.
+
+### Reference, not in the daily run
+- ArcGIS layer of data center building permits for the last five years (2,000+ sites nationwide, from a commercial vendor): shows sites and power-permit counts, not removals.
+
+### Tested, not used
+No work descriptions: Columbus, Las Vegas, Scottsdale, St Paul, Worcester. Durham NC (no addresses), Miami (only old entries), Cincinnati and Norfolk (no replacements among the matches), AuctionTime (same lots as Equipmentfacts, plus ended ones).
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
