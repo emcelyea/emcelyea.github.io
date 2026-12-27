@@ -211,4 +211,17 @@ Different sites are now read at the same time, still one request at a time per s
 
 ### Tested, not used
 No work descriptions: Columbus, Las Vegas, Scottsdale, St Paul, Worcester. Durham NC (no addresses), Miami (only old entries), Cincinnati and Norfolk (no replacements among the matches), AuctionTime (same lots as Equipmentfacts, plus ended ones).
+
+## New sources, 2026-12-26 (CKAN open-data portals)
+
+### Added to the permit search (permits.py)
+| Source | Access | Notes |
+|---|---|---|
+| Pittsburgh permits | CKAN SQL, no key (data.wprdc.org) | Good descriptions, costs and contractor names. The county&#x27;s property records say whether a site is a school, hospital or government property |
+| San Antonio permits, issued and applied | CKAN search, no key | Updated weekly. Project names only, so few say an old unit comes out |
+| San Jose permits under inspection | CKAN search, no key | Live jobs only, so permits up to 900 days old are read. &quot;R&amp;R&quot; means remove and replace |
+| Virginia Beach permit applications | ArcGIS, no key | No costs or contractors; nothing big on day one |
+
+### Tested, not used
+Loudoun County (homes only, 2017-2024), Lynchburg (no work descriptions), Phoenix (stops 2023), Birmingham (stops 2017), Houston (homes only), Milwaukee, California, Indiana and Oklahoma portals (no permit data). Craigslist Oklahoma City dropped after two runs with nothing at 300 kW or more.
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
