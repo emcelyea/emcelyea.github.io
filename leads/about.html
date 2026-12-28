@@ -43,7 +43,7 @@ Home base: **Dallas, TX**.
 | 2 | **Condition evidence** | 15 | Load-bank tested 15 · ran when removed / operational 11 · unknown 5 · not running, for parts or missing parts 1 |
 | 3 | **Hours** | 8 | &lt;1,000 → 8 · &lt;3,000 → 6 · &lt;8,000 → 4 · &lt;20,000 → 2 · above → 0 · unknown → 4 |
 | 4 | **Badly listed** (this is where the margin is) | 12 | Size only from kVA, a model code or an engine code +5 · no size at all +3 · title of 3 words or fewer +3 · found by keyword outside the generator category +4 · misspelled title +2 |
-| 5 | **Logistics** | 12 | Distance from Dallas: &lt;250 mi 8 · &lt;500 6 · &lt;1,000 4 · &lt;1,500 2 · further 0 · unknown 4. Removal: seller loads or forklift on site 4 · no info 2 · buyer must load 1 · crane, approved rigger or disconnect/extract 0 · removal window of 5 days or less when more than 500 mi away −1 |
+| 5 | **Logistics** | 12 | Distance from Dallas: &lt;250 mi 6 · &lt;500 5 · &lt;1,000 4 · &lt;1,500 3 · further 2 · unknown 4 (half weight since 2026-12-27; `proximity.weight` in `config.json`). Removal: seller loads or forklift on site 4 · no info 2 · buyer must load 1 · crane, approved rigger or disconnect/extract 0 · removal window of 5 days or less when more than 500 mi away −1 |
 | 6 | **Timing and reserve** | 8 | Reserve met or no reserve 4 · make offer or fixed price 2 · reserve not met 0. Time left: &lt;24 h 3 · 1–5 days 4 · 5–14 days 2 · more than 14 days or unknown 1 |
 | 7 | **Seller type** | 6 | Government / utility / school 6 · liquidator or receiver 5 · auction-house consignment 3 · dealer 1 |
 | 8 | **Exit options** | 6 | Year 2011+ 5 · 2006–10 4 · 1995–2005 3 · older 2 · unknown 3. Major engine brand (Cat, Cummins/Onan, MTU/Detroit, Kohler, Perkins, Volvo, Deere, Mitsubishi) +1 for part-out and export demand. Natural gas / LP −1 (thinner export market). Older units without an emissions rating mostly go to part-out or export, so they score lower here. |
@@ -224,4 +224,6 @@ No work descriptions: Columbus, Las Vegas, Scottsdale, St Paul, Worcester. Durha
 
 ### Tested, not used
 Loudoun County (homes only, 2017-2024), Lynchburg (no work descriptions), Phoenix (stops 2023), Birmingham (stops 2017), Houston (homes only), Milwaukee, California, Indiana and Oklahoma portals (no permit data). Craigslist Oklahoma City dropped after two runs with nothing at 300 kW or more.
+
+Update 2026-12-27: Municibid (Energy Equipment) read again: one live lot, a non-running Kohler of unknown size; sold lots and seller links are now skipped. Craigslist Dallas and the BidNet &quot;generator removal&quot; search were dropped after runs with nothing new.
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
