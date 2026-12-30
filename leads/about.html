@@ -78,206 +78,120 @@ Home base: **Dallas, TX**.
 **How to read a score:** 60+ check today · 45–59 worth a detail read or a call to the seller · under 45 watch only. A score is a triage aid. Inspect the unit and confirm condition before bidding.
 
 
-# Source map: used generators, 300 kW+
+# Where leads come from
 
-Checked live on 2026-12-11. &quot;Daily&quot; means the checker visits it every run.
+The current list, updated 2026-12-30. The first table is everything the search reads today. Below it: sources used only to look things up, sources that were tested and left out, and ideas not tried yet.
 
-| Source | Access | 300 kW+ query / URL | Change rate | Blocks / notes | In daily run |
+**How often:** &quot;Every run&quot; means each time the search is run. No source needs a login. Pages are read one at a time at a normal pace, and sites that block automated reading or show a CAPTCHA are skipped.
+
+## In use now
+
+| Type | Source | What it gives | How it&#x27;s read | How often | Since |
 |---|---|---|---|---|---|
-| **Purple Wave** | Public JSON feed, plain HTTP (no browser) | `https://www.purplewave.com/v1/search/search?showHalted=false&amp;dateType=upcoming&amp;perPage=100&amp;sortBy=current_bid-desc` plus `&amp;filters=industry_category_id%3A203%3Bfamily_category_id%3A204%3Bcategory_id%3A206` (generator sets) **and** `&amp;searchTerm=generator` / `genset` / `kw` (catches generators filed in other categories). No kW filter: keep 300 kW+ locally from `kW: N` / `kVA: N` in `new_description`. | Weekly auctions, items added daily. ~47 generator sets upcoming, 240 items across the keyword searches. | None. No reserve, 10% premium. Has lat/lon, `operational_status`, `forklift`, `unique_bidders`. Only one 300 kW+ unit upcoming on Dec 11. | Yes (script) |
-| **GovDeals** | Browser page (JS-rendered); read with page text / extractor | Keyword search across all categories: `https://www.govdeals.com/en/search/filters?kWord=generator&amp;pn=1&amp;ps=120` (pages 1–2, 239 results) + category `https://www.govdeals.com/en/generators-components` (87). No kW filter. | New lots daily, mostly 1–3 week auctions. | None seen. Reserves are common and undisclosed. Premium 6–18% (detail page). Wire for $5k+ in 5 business days; removal often 10 business days. | Yes (browser) |
-| **AllSurplus** | Browser page; same Liquidity Services platform and lot numbers as GovDeals | `https://www.allsurplus.com/en/search?kWord=generator&amp;ps=120` | Daily | Adds commercial and international sellers (data-centre and industrial liquidations, some overseas). Lots shared with GovDeals are deduped by lot number. | Yes (browser) |
-| **Equipmentfacts** (Sandhills; includes AuctionTime lots) | Browser page | `https://www.equipmentfacts.com/listings/upcoming-auctions/generators-power-systems/153001?page=1..9` (28 per page, 225 listings). The `&amp;Capacity=300*` filter exists but only matched 2 of 225, because most listings leave the rating blank, so don&#x27;t rely on it. | Weekly auction cycles; cards appear 1–3 weeks before sale. | Cards have to be scrolled into view to load their links. Current bid is often $0 until the sale goes live. Some cards link out to auctiontime.com. | Yes (browser) |
-| **BidSpotter** | Browser page | `https://www.bidspotter.com/en-us/search-results?searchTerm=generator%20kw`, `...generator%20set`, `...diesel%20generator` | Catalogs post 1–4 weeks ahead | Liquidator catalogs (Heritage Global / Capital Recovery Group: five 2 MW Cat 3516B units in Longmont CO open Jan 21, 2027). Premium is often 18%+ and sales tax applies. | Yes (browser) |
-| **HiBid** | Browser page | `https://hibid.com/lots?q=kw%20diesel%20generator&amp;status=OPEN`, `...q=standby%20generator` | Daily | A bare &quot;generator&quot; search returns 10,000 lots, mostly portables, so use the narrow queries. Some prices are in CAD. | Yes (browser) |
-| **Machinery Trader** (dealer asks) | Browser page, slow navigation only | `https://www.machinerytrader.com/listings/search?Category=153001&amp;ListingType=For%20Retail&amp;Capacity=300%2A` → 1,322 listings | Slow (dealer inventory) | Cloudflare returns 403 to plain HTTP and challenges rapid in-page fetches. Navigate normally a few pages at a time. Auction results need a login. Used for **sell-side** price references, not as a lead source. | Weekly (optional) |
-| Municibid | Browser page | `https://municibid.com/browse?SearchTerm=generator` ignored the keyword (it showed all 650 listings). Needs the category filter (&quot;Energy Equipment&quot;, 13 listings). | Daily | Mostly PA / MA / NJ municipalities | Not yet: needs its URL worked out |
-| Public Surplus | Browser page (form search) | `https://www.publicsurplus.com/sms/browse/search?posting=y&amp;keyWord=generator` returned the search form, not results | Daily | Results load from the form | Not yet |
-| IronPlanet / GovPlanet | Browser page | The keyword search `kw=` was ignored (it returned all 98,917 items); `/for-sale/Generators` gave a 404 | Weekly | Needs the right category path | Not yet |
-| Proxibid | Browser page | `/for-sale/generator` gave HTTP 500 (a client-side error page) | n/a | Broken on Dec 11; retry later | No |
-| eBay sold | Needs the user&#x27;s sign-in | n/a | n/a | Redirected to sign-in | No |
-| Facebook Marketplace, Craigslist | Needs the user&#x27;s login (Claude in Chrome) / regional pages | n/a | n/a | Manual only | No |
-| Ritchie Bros, GSA Auctions, Machinio, Surplus Record, state surplus sites | Not tried this pass | | | | Backlog |
+| Auctions | [Purple Wave](https://www.purplewave.com) | Weekly auctions. No reserve, 10% premium | Public data feed | Every run | Dec 11 |
+| Auctions | [GovDeals](https://www.govdeals.com/en/search/filters?kWord=generator&amp;pn=1&amp;ps=120) | City, county and school surplus. Reserves are common and not shown; premium 6–18% | Browser | Every run | Dec 11 |
+| Auctions | [AllSurplus](https://www.allsurplus.com/en/search?kWord=generator&amp;ps=120) | Commercial and data center surplus, some overseas. Shares lots with GovDeals, counted once. Also searched for &quot;genset&quot; and &quot;data center generator&quot; | Browser | Every run | Dec 11 |
+| Auctions | [Equipmentfacts](https://www.equipmentfacts.com/listings/upcoming-auctions/generators-power-systems/153001?page=1) | Upcoming dealer and farm auctions, AuctionTime lots included. Bids often show $0 until the sale goes live | Browser | Every run | Dec 11 |
+| Auctions | [BidSpotter](https://www.bidspotter.com/en-us/search-results?searchTerm=generator%20kw) | Liquidation catalogs, 1–4 weeks ahead. Premium often 18% or more. Also searched for &quot;data center generator&quot; | Browser | Every run | Dec 11 |
+| Auctions | [HiBid](https://hibid.com/lots?q=kw%20diesel%20generator&amp;status=OPEN) | Local auction houses, some priced in Canadian dollars. Also searched for &quot;data center generator&quot; | Browser | Every run | Dec 11 |
+| Auctions | [Ritchie Bros](https://www.ritchiebros.com/search?freeText=generator%20kw&amp;from=0) | Heavy equipment auctions, with size, hours and bids on the card | Browser | Every run | Dec 11 |
+| Auctions | [IronPlanet](https://www.ironplanet.com/jsp/s/search.ips?sm=0&amp;c=13&amp;k=generator%20kw) | Online equipment auctions. Titles are cut short, so the lot page is read for the size | Browser | Every run | Dec 11 |
+| Auctions | [GovPlanet](https://www.govplanet.com/jsp/s/search.ips?ct=35&amp;q=generator) | Military surplus, mostly under 300 kW | Browser | Every run | Dec 11 |
+| Auctions | [Public Surplus](https://www.publicsurplus.com/sms/browse/search?posting=y&amp;scope=&amp;keyWord=generator&amp;Submit4=) | City, county and school surplus. Few lots, mostly small | Browser | Every run | Dec 24 |
+| Auctions | [Craigslist](https://dallas.craigslist.org/search/hva?query=generator%20kw) | Dealer and private posts, Dallas area only | Browser | Every run | Dec 11 |
+| Auctions | [Municibid](https://municibid.com/browse/c169084/energy_equipment) | Municipal surplus, mostly PA, MA and NJ | Browser | On trial, read every few runs | Dec 12 |
+| Auctions | [GSA Auctions](https://www.gsaauctions.gov/auctions/search?status=active&amp;advanced=false&amp;searchText=generator) | Federal surplus. Few lots, all small so far | Browser | Weekly | Dec 11 |
+| Private jobs | Building permits, 41 cities, counties and states (listed below) | Generator replacements and data center shutdowns. Government jobs in the same feeds are kept too | Public data feeds | Every run | Dec 15 |
+| Private jobs | [Texas project registry](https://www.tdlr.texas.gov/TABS/Search) | Registered construction projects with owner, cost and dates. Only the first 100 matches per search word can be read | Browser | Every run | Dec 20 |
+| Private jobs | [New York storage tanks](https://data.ny.gov/d/pteg-c78n) | Generator fuel tanks of 1,000+ gallons that were closed or stand idle: a hint that a generator was swapped or stopped. The generator itself is never described | Public data feed | Every run | Dec 30 |
+| Private jobs | [Colorado storage tanks](https://data.colorado.gov/d/qszy-xfii) | Same idea | Public data feed | Every run | Dec 30 |
+| Private jobs | Closed hospitals and prisons | Sites likely to have large backup sets. Best when a bankruptcy trustee is selling. The sources don&#x27;t name the generators | News and official pages, added by hand | Monthly | Dec 30 |
+| Engine sites | [Federal power plant list (EIA-860M)](https://www.eia.gov/electricity/data/eia860m/) | Engines of 300 kW and up that are retired, idle or due to retire, with owner, size and year. No make or contact. November 2026 list loaded | Monthly file, saved by hand | Monthly; next one January 25, 2027 | Dec 19 |
+| Government jobs | [SAM.gov](https://sam.gov) | Open, planned and just-closed federal bids, often with the old unit&#x27;s size | Public daily file | Every run | Dec 20 |
+| Government jobs | [USAspending contracts](https://www.usaspending.gov) | Federal contracts already awarded for generator replacement. Sizes are rarely stated | Public data feed | Every run | Dec 11 |
+| Government jobs | [USAspending grants](https://www.usaspending.gov) | Airports, hospitals, transit and utilities with federal money to replace generators. Many grants pay for other work too, and the note says so | Public data feed | Every run | Dec 30 |
+| Government jobs | [BidNet Direct](https://www.bidnetdirect.com/public/solicitations/open?keywords=generator%20replacement) | Open state and local bids, eight search phrases. Bid documents need an account | Browser | Every run | Dec 11 |
+| Government jobs | [Virginia bid board (eVA)](https://mvendor.cgieva.com/Vendor/public/AllOpportunities.jsp) | State, city, county and school bids with full descriptions. Single bids have no web address of their own | Browser | Every run | Dec 29 |
+| Government jobs | Bid boards of [Massachusetts](https://www.commbuys.com), [Illinois](https://www.bidbuy.illinois.gov), [Oregon](https://oregonbuys.gov) and [Nevada](https://nevadaepro.com) | State and local bids. Sizes are rare and the winner is often not shown | Browser | Weekly | Dec 30 |
+| Government jobs | Bid boards of [New Jersey](https://www.njstart.gov) and [Arkansas](https://arbuy.arkansas.gov) | No generator bids on Dec 30 | Browser | Monthly | Dec 30 |
+| Government jobs | Washington State public works | State and local contracts with the contractor named | Public data feed | Every run | Dec 20 |
+| Government jobs | SUNY construction contracts, New York | Campus generator contracts, how much is paid so far, end date | Public data feed | Every run | Dec 20 |
+| Government jobs | New York City notices, school projects and capital projects | City awards, plus replacements from first design to construction with budget and percent spent | Public data feeds | Every run | Dec 20; capital projects Dec 29 |
+| Government jobs | Illinois planned bids and state building projects | Generator jobs under contract, with the contractor and when crews are on site | Public data feeds | Every run | Dec 20; projects Dec 24 |
+| Government jobs | Oregon state purchase orders | Replacement orders of $250,000 or more | Public data feed | Every run | Dec 29 |
 
-**Pace:** one page at a time with a 2–3 s wait. That&#x27;s about 25 page loads plus up to 15 detail pages per run. No logins, CAPTCHAs or bot checks are worked around.
+### Cities, counties and states in the permit search
 
-**Lead sources before a sale is listed** (manual or weekly, not crawled): WARN notices for plant closures; council and utility minutes (&quot;declare surplus&quot;, &quot;replace generator&quot;); bid portals (BidNet, DemandStar, Bonfire) for &quot;generator replacement&quot; contracts, where the winning contractor disposes of the old unit; FEMA mitigation grants; liquidators (Hilco, Tiger, Gordon Brothers, Heritage Global); rental fleet sell-offs.
+- **Northeast:** Boston, Cambridge MA, Nashua NH, New York City, Philadelphia, Pittsburgh
+- **Mid-Atlantic:** Maryland (statewide), Baltimore, Baltimore County, Montgomery County MD, Washington DC, Arlington VA, Virginia Beach
+- **South:** Charlotte area, Wake County NC (covers Raleigh), Nashville, New Orleans, Baton Rouge, Miami-Dade County, Alachua County FL
+- **Texas:** Austin, Dallas, Fort Worth, Collin County, San Antonio
+- **Midwest:** Chicago, Cleveland, Detroit, Minneapolis, Kansas City
+- **West:** Los Angeles, San Francisco, San Jose, San Diego County, Sacramento, Anaheim, Seattle, Tacoma, Boulder, Mesa AZ, Maricopa County AZ
 
-## New sources scanned 2026-12-11 (built-in browser and plain HTTP; nothing needed a login or hit a CAPTCHA)
+Los Angeles, Sacramento and San Antonio are also read for applications that aren&#x27;t approved yet. Outside Texas, a feed that gives no cost is trusted only for jobs with a stated size or at a big site.
 
-### Listed lots: added to the run on 2026-12-11 (`js/cards.js`)
-| Source | Access | Query that works | What it had on Dec 11 |
+## Used to look things up, not to find leads
+
+| Source | Use |
+|---|---|
+| [Machinery Trader](https://www.machinerytrader.com/listings/search?Category=153001&amp;ListingType=For%20Retail&amp;Capacity=300%2A) | Dealer asking prices, for resale values |
+| [Surplus Record](https://surplusrecord.com/search/?q=generator%20500%20kw), Machinio | Dealer asking prices |
+| [Heritage Global](https://www.hgpauction.com/auction-category/energy-power/) | Upcoming plant and data center closure sales. Lists whole events, not lots |
+| EPA landfill gas list (LMOP) | Engine make and model for landfill sites. Last file is from September 2024 |
+| [Virginia data center air permits](https://www.deq.virginia.gov/permits/air/issued-air-permits-for-data-centers) | 198 permits that list each site&#x27;s generators. Permits from 2014 or before point to aging sets |
+| [Loudoun County data center map](https://logis.loudoun.gov/gis/rest/services/COL/DataCenters/MapServer) | Data center locations. The year-built field is unusable |
+| National layer of data center building permits | Shows sites and power permits, not removals |
+| Cook County IL air equipment list | 551 generators, some with make and size. Good for checking what a site has |
+| Layoff (WARN) notices | Spotting plant and hospital closures by hand. They say nothing about equipment |
+| Medicare hospital file | Cross-check for closed hospitals. Most terminations are mergers |
+
+## Tested and left out
+
+| Type | Source | Why | Tested |
 |---|---|---|---|
-| Ritchie Bros (rbauction.com) | Browser | `https://www.rbauction.com/search?freeText=generator%20kw` | About 1k results. Big gensets with real bids: Cat 3512 1500 kW (Albuquerque, $20.5k, 12.5k h), Cummins CC534E 600 kW (Lebanon TN, $5), Cat 520 kW (Phoenix), Cat 3412 420 kW (Morris IL), Multiquip 400/300 kVA (Phoenix), Cat SR-4B (Albuquerque, $10.5k). Cards include kW/kVA, hours, bids and close time. **Top new source.** |
-| IronPlanet | Browser | `https://www.ironplanet.com/jsp/s/search.ips?q=generator%20kw` (the old `/search-results` path gives 404) | 925 for sale, 1,617 sold. Card titles are cut short, so a detail read is needed for size. Mostly small units; filter hard. |
-| GovPlanet | Browser | `https://www.govplanet.com/jsp/s/search.ips?ct=35&amp;q=generator` | 135 for sale, 1,548 sold. Military MEP sets, Cat 3456 460 kW (PA, $1.5k). Mostly under 300 kW. |
-| Public Surplus (not in the run: only 5 lots nationwide, all small) | Browser | `https://www.publicsurplus.com/sms/browse/search?posting=y&amp;scope=&amp;keyWord=generator&amp;Submit4=` | Works with this exact URL (the form posts here). Few lots, mostly small. |
-| GSA Auctions | Browser (API needs a free key) | `https://www.gsaauctions.gov/auctions/search?status=active&amp;advanced=false&amp;searchText=generator` | 8 active lots, all small. Low yield; weekly check is enough. |
-| Craigslist | Browser, light use only | `https://dallas.craigslist.org/search/hva?query=generator%20kw` (includes nearby areas) | Dealer and private posts in TX/OK: a new Cummins GTA50E 750 kW (Houston) and a 200 kW Kohler military set at $1.5k. One search per run. |
+| Auctions | EquipNet | Has sets of 300 kW and up, but the site asks AI tools to stay out. Look at it by hand | Dec 30 |
+| Auctions | Aucto, Rene Bates | The sites don&#x27;t allow automated searches | Dec 30 |
+| Auctions | K-BID | No lots of 300 kW or more, and it refuses automated reading | Dec 30 |
+| Auctions | JJ Kane, Auctions International | Biggest set was 200 kW | Dec 30 |
+| Auctions | Salvex, Machinery Auctioneers | No generator lots | Dec 30 |
+| Auctions | Network International | Now part of AllSurplus | Dec 30 |
+| Auctions | Superior Energy Auctioneers | Site is gone | Dec 30 |
+| Auctions | AuctionTime | Same lots as Equipmentfacts | Dec 24 |
+| Auctions | Proxibid | Search returned an error, then no items | Dec 11 |
+| Auctions | Craigslist Houston, Austin, Oklahoma City and all of Dallas for-sale | Nothing the other searches missed | Dec 24–30 |
+| Auctions | eBay sold items, Facebook Marketplace | Need a sign-in | Dec 11 |
+| Auctions | Hilco, United Rentals, Sunbelt | No public list of lots or used equipment found | Dec 11 |
+| Permits | Orlando | Good data, but the site refuses some automated searches. Readable by hand | Dec 29 |
+| Permits | Columbus, Denver, Las Vegas, Louisville, Lynchburg, Norfolk, Scottsdale, St Paul, Worcester, Prince George&#x27;s County, New Jersey (statewide) | No usable work descriptions | Dec 19–26 |
+| Permits | Birmingham, Phoenix, Miami (city) | Data is old | Dec 24–26 |
+| Permits | Cook County IL, Houston, Loudoun County, Pierce County WA | Mostly homes | Dec 15–26 |
+| Permits | Cincinnati, Durham NC, Roseville CA, Sonoma County CA, Somerville MA | No large jobs, or no size, cost or address | Dec 24–29 |
+| Permits | Atlanta, Fairfax County, Indianapolis, Jacksonville, Portland, Prince William County, St Louis, Tampa | No open permit data found | Dec 23 |
+| Permits | Milwaukee; California, Indiana and Oklahoma state portals | No permit data that mentions generator work | Dec 19–26 |
+| Permits | Whole-building demolition permits | Rarely mention a generator | Dec 30 |
+| Bids and projects | Georgia Procurement Registry, North Carolina eVP | Nearly all small sets or new installs | Dec 29 |
+| Bids and projects | Texas state bid board (ESBD) | The keyword search didn&#x27;t filter in three tries | Dec 29 |
+| Bids and projects | Delaware, Connecticut, Los Angeles, Montgomery County MD, MTA, Howard County, Marin County and Fulton County bids or projects | Nothing usable for generators | Dec 20 |
+| Bids and projects | California and New York hospital construction data | No project list (California); no generator jobs since 2014 (New York) | Dec 20–29 |
+| Bids and projects | FEMA grants (OpenFEMA) | Mostly new installs at small sites | Dec 11 |
+| Bids and projects | Council agendas (Legistar) | Blocks automated reading | Dec 11 |
+| Tanks and air permits | Delaware, Texas, San Diego and Connecticut storage tanks | Don&#x27;t mark generator tanks, or give no closing dates | Dec 30 |
+| Tanks and air permits | New York State and New York City air permits | No removals shown | Dec 20–23 |
+| Other | New York City asbestos jobs | Too few and too indirect | Dec 29 |
+| Other | Contractors with repeat generator permits | 38 companies, most doing small units | Dec 19 |
+| Other | Google News alerts | Almost nothing in 30 days | Dec 11 |
 
-### Value references, not buying sources
-| Source | Access | Note |
-|---|---|---|
-| Surplus Record | Browser, `https://surplusrecord.com/search/?q=generator%20500%20kw` | 2,373 diesel generators. Dealer asking prices. |
-| Machinio | Browser | 26,875 &quot;Generator Sets&quot;, but keyword search is noisy (medical/lab). Use the Generator Sets category. |
-| Heritage Global | Browser, `https://www.hgpauction.com/auction-category/energy-power/` and `/data-center-it/` | Lists whole events, not lots. Read weekly for plant and data-centre closures. |
+## Not tried yet, or worth another try
 
-### Leads before a sale is listed (USAspending via `leadcheck.py prelisting`, BidNet via `js/bidnet.js` and city building permits via `leadcheck.py permits` are in the run; the rest are manual)
-
-**Added 2026-12-19 (same `permits` command, `MORE` and `SRC` in permits.py):** Dallas (text dates, so the 2024 cut-off noted below was a sorting error), Fort Worth, Collin County TX, Philadelphia, Boston, Maryland statewide, Los Angeles electrical, Miami-Dade, Washington DC, Minneapolis, Cleveland, Detroit, Wake County NC. Outside Texas, a feed that publishes no cost is only trusted for jobs with a stated size or a big site (hospital, campus, tower, several units). Tried and left out: Orlando (refuses the query, HTTP 403), San Antonio (cell-site units only), Pittsburgh and Milwaukee (no work description matches), San Jose (none), Nashville, Columbus, Denver, Louisville (no usable description), Cincinnati (none), Cook County IL (assessor copy, mostly homes).
-
-City building permits (open data, private jobs, added 2026-12-15): Austin, New Orleans, Baton Rouge, Mesa AZ, Chicago, Seattle, San Francisco, New York, Los Angeles, Montgomery County MD. Tried and left out: Dallas (feed stops at 2024), Pierce County WA (mostly homes), Virginia&#x27;s data center air-permit list (no removals shown, blocks scripts).
-
-| Source | Access | Note |
-|---|---|---|
-| USAspending.gov | JSON API, no key: `POST https://api.usaspending.gov/api/v2/search/spending_by_award/` with keywords `generator replacement` | 20+ awards a year over $1M. Texas example: diesel generator replacement at the Port Isabel detention centre (DHS, $2.8M, July 2026). The old unit goes to the contractor or to surplus. |
-| BidNet Direct | Browser, `https://www.bidnetdirect.com/public/solicitations/open?keywords=generator%20replacement` | 15 open bids (NY, CT, IL, OK, UT, RI...). Listings are public; documents need a free account. |
-| OpenFEMA | JSON API, no key: `https://www.fema.gov/api/open/v1/HmaSubapplicationsProjectSiteInventories?$filter=contains(primaryActivity,&#x27;enerator&#x27;)` | Funded generator projects by city. Mostly new installs at small sites; low value. |
-| Dallas building permits | Socrata API, no key: `https://www.dallasopendata.com/resource/e7gq-4sah.json` filtered on `work_description like &#x27;%GENERATOR%&#x27;` | Updated daily, but mostly home standby units. Needs a kW ≥ 300 or commercial filter. |
-| Texas WARN notices | XLSX download, no key: `https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2026-twc.xlsx` | Plant closures and layoffs in Texas. Read monthly. |
-| Google News RSS | RSS, no key | Works, but the test queries returned almost nothing in 30 days. Low value. |
-
-### Didn&#x27;t work
-- **Legistar API** (council agendas): &quot;Access Denied&quot; for every city tried. It blocks scripted calls; don&#x27;t push it. Try each city&#x27;s agenda web page in the browser instead.
-- **Proxibid:** search returns 0 items in the browser.
-- **AuctionZip:** the search URL guessed gives 404; needs URL work.
-- **Hilco:** the industrial site&#x27;s certificate doesn&#x27;t match its name, and hilcoglobal.com has no lot search.
-- **United Rentals, Sunbelt:** no public used-equipment listing page found.
-- **CatUsed:** the guessed domain doesn&#x27;t resolve; needs the right URL.
-- **Municibid:** still ignores the keyword (from the earlier map).
-
-## New source tests, 2026-12-19 (only EIA-860M and, for make/model hints, LMOP are in use)
-- **EIA-860M (best; IN USE since 2026-12-19, `engines` command, engines.py, DAILY.md step 1b; browser download only, scripts get 403):** monthly xlsx at eia.gov/electricity/data/eia860m/ (newest that opened: October 2026; Nov/Dec links redirected). Prime mover `IC`, sheets Operating + Retired. Lower 48, 300 kW+: 279 units at 110 sites retired since Jan 2025, out of service, or retiring by 2028; 166 units at 65 sites built 1990+. Names owner, size, year; no make or contact. Proof it finds sellers: Martha&#x27;s Vineyard units (retired Sep 2025) reported sold by Jan 2026; Sidney NE asked council to bid its engines out Feb 2026.
-- **EPA LMOP landfill list:** gives make/model for landfill engines. Last file is Sept 2024, so use it only to add make/model to EIA sites.
-- **Repeat contractors in permit feeds:** weak. 38 companies, 12 with 2+ jobs; most are small units.
-- **Virginia DEQ data center air permits:** 195 permits, 37 from 2015 or earlier. Scripted PDF fetch refused (403), opens normally in the browser; long scans. An owner list, not sellers.
-- **Texas TCEQ air permit search:** service down (503) twice on 2026-12-19. Untested.
-
-## New sources, 2026-12-20
-
-### Added to the run
-| Source | Access | What it gives |
-|---|---|---|
-| SAM.gov contract opportunities | Public daily CSV file, no key | Open, planned and just-closed federal bids to replace generators, often with the old unit&#x27;s size |
-| Texas project registry (TDLR TABS) | Browser, public search | Registered construction projects with owner, cost and dates, private and public. Only the first 100 matches per search term are read |
-| Washington State public works (L&amp;I) | Open data, no key | State and local contracts with the contractor named |
-| SUNY construction contracts (New York) | Open data, no key | Campus generator contracts, how much is paid so far, end date |
-| New York City Record and School Construction Authority | Open data, no key | City generator awards and school replacements still in design |
-| Illinois planned solicitations | Open data, no key | Bids planned by state agencies; no generator jobs on Dec 20 |
-| Public building permits | Same permit feeds as before | Government jobs in those feeds are now kept instead of dropped |
-
-### Tested, not used
-California hospital construction data (no project list), Los Angeles bids, Montgomery County solicitations, Delaware bids, MTA, Connecticut, Howard County, Marin County, New York State air permits and Fulton County capital projects: nothing usable for generators. New York City&#x27;s capital projects database lists some generator work and could be added later.
-
-## New sources, 2026-12-23 (goal: cover the whole USA, biggest population centers first)
-
-### Added to the permit search (permits.py)
-| Source | Access | Notes |
-|---|---|---|
-| Nashville building permits | ArcGIS, no key | `Purpose` text; 11 generator filings, none a removal on Dec 23 |
-| Kansas City building permits | ArcGIS, no key | 180 generator filings in all; few still open |
-| Charlotte / Mecklenburg building permits | ArcGIS, no key | permitdesc; owner name field is checked for company words only |
-| San Diego County permits | Socrata, no key | Mostly homes and cell sites, filtered out |
-| Chicago environmental permits | Socrata ir7v-8mc8 | Where Chicago generator swaps are filed |
-| Arlington County VA permits | OData API (datahub-v2.arlingtonva.us), no key | Only Northern Virginia county with open permits. `permitHolderName` is often a person: never read it |
-
-Search words also gained &quot;backup power&quot; and &quot;emergency power&quot; (requested 2026-12-22), in permits, USAspending, BidNet (bidnetdirect-6, -7) and the Texas registry.
-
-### Reference, not in the daily run
-- Virginia DEQ issued air permits for data centers: https://www.deq.virginia.gov/permits/air/issued-air-permits-for-data-centers (blocks scripts; open in the browser). 198 permits on Dec 14 2026, saved as va_deq_datacenters.json. Each PDF lists the generator sets. Old permits (2014 or before) mark sites with aging generators; sent with the Dec 23 leads.
-- Loudoun data center inventory: https://logis.loudoun.gov/gis/rest/services/COL/DataCenters/MapServer (layers 0-3). Year-built field is unusable (1000).
-
-### Tested, not used
-Baltimore BPDS (data stops ~2010), Cincinnati (no generator filings), Orlando (403 to scripts), Prince George&#x27;s County (no descriptions), NJ statewide (no descriptions), Norfolk (no descriptions), Cook County (homes only), NYC air permits CATS (no removals), Louisville (no description field), Raleigh (covered by Wake).
-No open permit data found for Houston, Phoenix, San Antonio, Atlanta, Denver, Las Vegas, Columbus, Indianapolis, Portland, Tampa, Jacksonville, St Louis, Pittsburgh, Loudoun, Fairfax, Prince William.
-
-## New sources, 2026-12-24
-
-### Added to the run
-| Source | Access | Notes |
-|---|---|---|
-| Baltimore city building permits | ArcGIS, no key | Current feed (the older BPDS one stops ~2010). Best new city: 1.25 MW demolition and a hospital-area replacement on day one |
-| Baltimore County permits | ArcGIS, no key | Commercial only, recent dates only: wide text searches time out |
-| Anaheim permits | ArcGIS, no key | Convention center and resort generator removals |
-| Cambridge MA permits | Socrata qu2z-8suj | Names the contractor |
-| Tacoma, Boulder, Sacramento (issued and applied), Maricopa County, Alachua County, Nashua | ArcGIS, no key | Few big jobs each, cheap to read |
-| Illinois Capital Development Board active projects | Socrata bqr2-279y, payroll reports d8zg-6bbf | State generator jobs under contract; payroll reports name the contractor and show when crews are on site |
-| Public Surplus | Built-in browser | Works with the full search address (publicsurplus-2). City, county and school surplus |
-
-Different sites are now read at the same time, still one request at a time per site. Jobs that state the old unit&#x27;s size are judged on that size, not the new unit&#x27;s.
-
-### Reference, not in the daily run
-- ArcGIS layer of data center building permits for the last five years (2,000+ sites nationwide, from a commercial vendor): shows sites and power-permit counts, not removals.
-
-### Tested, not used
-No work descriptions: Columbus, Las Vegas, Scottsdale, St Paul, Worcester. Durham NC (no addresses), Miami (only old entries), Cincinnati and Norfolk (no replacements among the matches), AuctionTime (same lots as Equipmentfacts, plus ended ones).
-
-## New sources, 2026-12-26 (CKAN open-data portals)
-
-### Added to the permit search (permits.py)
-| Source | Access | Notes |
-|---|---|---|
-| Pittsburgh permits | CKAN SQL, no key (data.wprdc.org) | Good descriptions, costs and contractor names. The county&#x27;s property records say whether a site is a school, hospital or government property |
-| San Antonio permits, issued and applied | CKAN search, no key | Updated weekly. Project names only, so few say an old unit comes out |
-| San Jose permits under inspection | CKAN search, no key | Live jobs only, so permits up to 900 days old are read. &quot;R&amp;R&quot; means remove and replace |
-| Virginia Beach permit applications | ArcGIS, no key | No costs or contractors; nothing big on day one |
-
-### Tested, not used
-Loudoun County (homes only, 2017-2024), Lynchburg (no work descriptions), Phoenix (stops 2023), Birmingham (stops 2017), Houston (homes only), Milwaukee, California, Indiana and Oklahoma portals (no permit data). Craigslist Oklahoma City dropped after two runs with nothing at 300 kW or more.
-
-Update 2026-12-27: Municibid (Energy Equipment) read again: one live lot, a non-running Kohler of unknown size; sold lots and seller links are now skipped. The Craigslist Houston and BidNet &quot;generator removal&quot; searches were dropped after runs with nothing new.
-
-## New sources, 2026-12-29 (738 recently updated public datasets searched for generator replacement wording, plus four state bid boards)
-
-### Added to the run
-| Source | Access | Notes |
-|---|---|---|
-| Los Angeles electrical applications still in plan check | Socrata 9k3p-zrda (`losangeles_ap` in permits.py) | The older feed only had issued permits. This one shows jobs months earlier: 5 new on day one, one of them a 500 kW unit that no longer works. &quot;Quality Review Completed&quot; means the review is done, not the job |
-| New York City capital projects | Socrata fb86-vt7u (`gov nyccap`) | Generator replacements from first design to construction, with budget and percent spent. Fire and police stations are left out (small sets). Updated a few times a year |
-| Oregon state purchase orders | Socrata qyug-f2km (`gov oregon`) | Replacement orders of $250,000 or more; one on day one |
-| Virginia state bid board (eVA) | Built-in browser, js/eva.js | State, city, county, school and university bids with full descriptions. Also carries surplus sales. Single bids have no web address, so leads link to the search page |
-
-### Tested, not used
-| Source | Why |
+| Source | Status |
 |---|---|
-| Orlando permits (ryhf-m453) | Useful data, but the site refuses some scripted searches (403), so it is left out of automatic runs. Readable in the browser |
-| Georgia Procurement Registry | Works in the browser with a typed keyword. 4 open generator bids and 216 awarded ones on file, nearly all small or new installs |
-| North Carolina eVP | Works in the browser. One open bid mentions a generator, a new install |
-| Texas state bid board (ESBD) | The keyword search did not filter in three tries |
-| Cincinnati combined permits (thvx-5mem) | 6 replacements, none with a size or cost |
-| Cook County IL air equipment (sbwi-pd39) | An inventory of 551 generators, some with make and size, no sales or removals to act on. Good for looking up what a site has |
-| New York City asbestos jobs (vq35-j9qm) | Shows work in generator rooms (hospitals, Verizon sites); too few and too indirect |
-| New York State hospital project applications (h343-jwie) | No generator jobs since 2014 |
-| Roseville CA, Sonoma County CA, Somerville MA permits | Small units or old records only |
-
-## New sources, 2026-12-30 (aim: signals other than permits and bids)
-
-### Added to the run
-| Source | Access | Notes |
-|---|---|---|
-| Federal grants for generator replacements | USAspending API (`gov grants`) | Airports, hospitals, transit, water districts, island utilities. 22 on day one. Most grants pay for other work too: the note says so and the amount then doesn&#x27;t count in the score. Sizes are almost never stated |
-| New York storage tank registry | Socrata data.ny.gov pteg-c78n (`gov nytanks`) | Marks tanks that feed emergency generators. A tank of 1,000+ gallons that was closed in the last 400 days or stands idle says a generator was swapped, removed or stopped. 13 on day one. The generator itself is never described |
-| Colorado storage tank list | Socrata data.colorado.gov qszy-xfii (`gov cotanks`) | Same idea, sites whose tank only feeds an emergency generator. 4 on day one |
-| State bid boards on the BuySpeed platform | Built-in browser, js/buyspeed.js | Massachusetts (8 leads on day one), Illinois, Oregon, Nevada. New Jersey and Arkansas had no generator bids. Bids rarely state a size; the winner is often not shown |
-| Closed hospitals and prisons | closures.json, by hand | 6 on day one. The best ones are in bankruptcy, where a trustee sells everything. The sources don&#x27;t name the generators |
-
-### Tested, not used
-| Source | Why |
-|---|---|
-| EquipNet | Has gas and diesel sets of 300 kW and up, but its robots.txt asks AI crawlers to stay out. Look at it by hand |
-| Aucto, Rene Bates | robots.txt disallows searches |
-| K-BID | No 300 kW lots; refuses scripts |
-| Salvex, Machinery Auctioneers | No generator lots |
-| Network International | Merged into AllSurplus, already covered |
-| JJ Kane, Auctions International | Biggest set 200 kW |
-| Superior Energy Auctioneers | Site is gone |
-| Bar None, Wisconsin Surplus | Not finished: the lot search is on another address |
-| Tank registries: Delaware, Texas, San Diego, Connecticut | No generator flag, or no closing dates |
-| Florida tank registry | Server timed out five times |
-| Medicare hospital file | Terminations are mostly mergers; only a cross-check |
-| Layoff (WARN) notices | Say nothing about equipment; useful for spotting closures by hand |
-| Whole-building demolition permits | Rarely mention a generator |
-
-### Not tried yet
-Maryland eMMA, Pennsylvania eMarketplace, Florida vendor portal, grid operators&#x27; retirement lists, EPA emissions inventory shutdowns.
+| Maryland, Pennsylvania and Florida state bid boards | Not tried |
+| Grid operators&#x27; plant retirement lists | Not tried |
+| EPA emissions inventory shutdowns | Not tried |
+| Bar None Auction, Wisconsin Surplus | Lot search is on another address; not finished |
+| AuctionZip, CatUsed | Right web address not found yet |
+| Florida storage tanks | Server timed out five times on Dec 30 |
+| Texas air permit search (TCEQ) | Service was down twice on Dec 19 |
+| DemandStar, Bonfire bid portals; Tiger and Gordon Brothers liquidations; rental fleet sell-offs | Ideas, not tried |
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
