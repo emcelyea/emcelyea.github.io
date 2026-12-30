@@ -226,4 +226,28 @@ No work descriptions: Columbus, Las Vegas, Scottsdale, St Paul, Worcester. Durha
 Loudoun County (homes only, 2017-2024), Lynchburg (no work descriptions), Phoenix (stops 2023), Birmingham (stops 2017), Houston (homes only), Milwaukee, California, Indiana and Oklahoma portals (no permit data). Craigslist Oklahoma City dropped after two runs with nothing at 300 kW or more.
 
 Update 2026-12-27: Municibid (Energy Equipment) read again: one live lot, a non-running Kohler of unknown size; sold lots and seller links are now skipped. The Craigslist Houston and BidNet &quot;generator removal&quot; searches were dropped after runs with nothing new.
+
+## New sources, 2026-12-29 (738 recently updated public datasets searched for generator replacement wording, plus four state bid boards)
+
+### Added to the run
+| Source | Access | Notes |
+|---|---|---|
+| Los Angeles electrical applications still in plan check | Socrata 9k3p-zrda (`losangeles_ap` in permits.py) | The older feed only had issued permits. This one shows jobs months earlier: 5 new on day one, one of them a 500 kW unit that no longer works. &quot;Quality Review Completed&quot; means the review is done, not the job |
+| New York City capital projects | Socrata fb86-vt7u (`gov nyccap`) | Generator replacements from first design to construction, with budget and percent spent. Fire and police stations are left out (small sets). Updated a few times a year |
+| Oregon state purchase orders | Socrata qyug-f2km (`gov oregon`) | Replacement orders of $250,000 or more; one on day one |
+| Virginia state bid board (eVA) | Built-in browser, js/eva.js | State, city, county, school and university bids with full descriptions. Also carries surplus sales. Single bids have no web address, so leads link to the search page |
+
+### Tested, not used
+| Source | Why |
+|---|---|
+| Orlando permits (ryhf-m453) | Useful data, but the site refuses some scripted searches (403), so it is left out of automatic runs. Readable in the browser |
+| Georgia Procurement Registry | Works in the browser with a typed keyword. 4 open generator bids and 216 awarded ones on file, nearly all small or new installs |
+| North Carolina eVP | Works in the browser. One open bid mentions a generator, a new install |
+| Texas state bid board (ESBD) | The keyword search did not filter in three tries |
+| Cincinnati combined permits (thvx-5mem) | 6 replacements, none with a size or cost |
+| Cook County IL air equipment (sbwi-pd39) | An inventory of 551 generators, some with make and size, no sales or removals to act on. Good for looking up what a site has |
+| New York City asbestos jobs (vq35-j9qm) | Shows work in generator rooms (hospitals, Verizon sites); too few and too indirect |
+| New York State hospital project applications (h343-jwie) | No generator jobs since 2014 |
+| Roseville CA, Sonoma County CA, Somerville MA permits | Small units or old records only |
+
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
