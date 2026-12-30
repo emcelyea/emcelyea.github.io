@@ -250,4 +250,34 @@ Update 2026-12-27: Municibid (Energy Equipment) read again: one live lot, a non-
 | New York State hospital project applications (h343-jwie) | No generator jobs since 2014 |
 | Roseville CA, Sonoma County CA, Somerville MA permits | Small units or old records only |
 
+## New sources, 2026-12-30 (aim: signals other than permits and bids)
+
+### Added to the run
+| Source | Access | Notes |
+|---|---|---|
+| Federal grants for generator replacements | USAspending API (`gov grants`) | Airports, hospitals, transit, water districts, island utilities. 22 on day one. Most grants pay for other work too: the note says so and the amount then doesn&#x27;t count in the score. Sizes are almost never stated |
+| New York storage tank registry | Socrata data.ny.gov pteg-c78n (`gov nytanks`) | Marks tanks that feed emergency generators. A tank of 1,000+ gallons that was closed in the last 400 days or stands idle says a generator was swapped, removed or stopped. 13 on day one. The generator itself is never described |
+| Colorado storage tank list | Socrata data.colorado.gov qszy-xfii (`gov cotanks`) | Same idea, sites whose tank only feeds an emergency generator. 4 on day one |
+| State bid boards on the BuySpeed platform | Built-in browser, js/buyspeed.js | Massachusetts (8 leads on day one), Illinois, Oregon, Nevada. New Jersey and Arkansas had no generator bids. Bids rarely state a size; the winner is often not shown |
+| Closed hospitals and prisons | closures.json, by hand | 6 on day one. The best ones are in bankruptcy, where a trustee sells everything. The sources don&#x27;t name the generators |
+
+### Tested, not used
+| Source | Why |
+|---|---|
+| EquipNet | Has gas and diesel sets of 300 kW and up, but its robots.txt asks AI crawlers to stay out. Look at it by hand |
+| Aucto, Rene Bates | robots.txt disallows searches |
+| K-BID | No 300 kW lots; refuses scripts |
+| Salvex, Machinery Auctioneers | No generator lots |
+| Network International | Merged into AllSurplus, already covered |
+| JJ Kane, Auctions International | Biggest set 200 kW |
+| Superior Energy Auctioneers | Site is gone |
+| Bar None, Wisconsin Surplus | Not finished: the lot search is on another address |
+| Tank registries: Delaware, Texas, San Diego, Connecticut | No generator flag, or no closing dates |
+| Florida tank registry | Server timed out five times |
+| Medicare hospital file | Terminations are mostly mergers; only a cross-check |
+| Layoff (WARN) notices | Say nothing about equipment; useful for spotting closures by hand |
+| Whole-building demolition permits | Rarely mention a generator |
+
+### Not tried yet
+Maryland eMMA, Pennsylvania eMarketplace, Florida vendor portal, grid operators&#x27; retirement lists, EPA emissions inventory shutdowns.
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script><script>{const t=document.getElementById("src").textContent;const el=document.getElementById("md");el.innerHTML=window.marked?marked.parse(t.replace(/</g,"&lt;")):"<pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";for(const tb of el.querySelectorAll("table")){const w=document.createElement("div");w.className="scroll";tb.before(w);w.append(tb)}}</script></body></html>
